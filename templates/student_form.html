@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}ฟอร์มคำร้องนักศึกษา{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-6 bg-white shadow-lg rounded-xl border-t-4 border-red-500">
+    <h1 class="text-2xl font-bold text-blue-800 mb-6 text-center">แบบฟอร์มคำร้องนักศึกษา</h1>
+
+    <form method="POST" class="space-y-4">
+        <label class="block">
+            <span class="text-blue-700 font-semibold">ประเภทคำร้อง</span>
+            <select name="request_type" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                {% for key, value in types.items() %}
+                <option value="{{key}}">{{value.name}}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">คำนำหน้า</span>
+            <input type="text" name="title" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">ชื่อ-สกุล</span>
+            <input type="text" name="fullname" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">รหัสนักศึกษา</span>
+            <input type="text" name="student_id" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">เบอร์โทรศัพท์</span>
+            <input type="text" name="phone" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">รุ่น / Generation</span>
+            <input type="text" name="generation" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">กลุ่มเรียน</span>
+            <input type="text" name="group_name" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">สาขา / Major</span>
+            <input type="text" name="major" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">คณะ / Faculty</span>
+            <input type="text" name="faculty" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">รายวิชา (ถ้ามี)</span>
+            <input type="text" name="subject_name" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">รหัสวิชา / Subject Code (ถ้ามี)</span>
+            <input type="text" name="subject_code" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">Section / กลุ่มเรียน (ถ้ามี)</span>
+            <input type="text" name="section" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">อาจารย์ผู้สอน</span>
+            <input type="text" name="teacher" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">เทอม / Term</span>
+            <input type="text" name="term" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">ปีการศึกษา / Academic Year</span>
+            <input type="text" name="academic_year" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">วันที่ / Day</span>
+            <input type="text" name="day" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">เดือน / Month</span>
+            <input type="text" name="month" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">ปี / Year</span>
+            <input type="text" name="year" class="mt-1 block w-full p-2 border rounded-md border-gray-300">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">เหตุผล / Reason</span>
+            <textarea name="reason" class="mt-1 block w-full p-2 border rounded-md border-gray-300" rows="4"></textarea>
+        </label>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700">บันทึกข้อมูล</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

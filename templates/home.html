@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}หน้าหลัก{% endblock %}
+
+{% block content %}
+<div class="text-center mt-20">
+    <h1 class="text-4xl font-bold text-blue-900 mb-6">ระบบคำร้องนักศึกษา</h1>
+    <p class="text-blue-700 mb-8">เลือกเมนูที่ต้องการ</p>
+
+    <div class="flex flex-col md:flex-row justify-center gap-6">
+        <a href="/student_form" class="bg-blue-600 text-white px-8 py-4 rounded-md hover:bg-blue-700 font-semibold text-lg">กรอกคำร้องนักศึกษา</a>
+        <a href="/teacher/login" class="bg-red-600 text-white px-8 py-4 rounded-md hover:bg-red-700 font-semibold text-lg">เข้าสู่ระบบอาจารย์</a>
+    </div>
+</div>
+{% endblock %}

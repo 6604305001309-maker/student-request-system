@@ -1,0 +1,27 @@
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+}
+
+h2 {
+    color: #1f4fd8;
+}
+
+form, table {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+}
+
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}

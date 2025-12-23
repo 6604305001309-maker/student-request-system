@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard อาจารย์{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto p-6 bg-white shadow-lg rounded-xl border-t-4 border-red-500">
+    <h1 class="text-2xl font-bold text-blue-800 mb-6 text-center">Dashboard อาจารย์</h1>
+
+    <table class="min-w-full border border-gray-300 table-auto">
+        <thead class="bg-blue-100 text-blue-800 font-semibold">
+            <tr>
+                <th class="px-4 py-2 border">ID</th>
+                <th class="px-4 py-2 border">ชื่อ-สกุล</th>
+                <th class="px-4 py-2 border">รหัสนักศึกษา</th>
+                <th class="px-4 py-2 border">เบอร์โทร</th>
+                <th class="px-4 py-2 border">ประเภทคำร้อง</th>
+                <th class="px-4 py-2 border">สถานะ</th>
+                <th class="px-4 py-2 border">วันที่บันทึก</th>
+                <th class="px-4 py-2 border">จัดการ</th>
+            </tr>
+        </thead>
+        <tbody class="text-gray-700">
+            {% for row in rows %}
+            <tr class="hover:bg-blue-50">
+                <td class="px-4 py-2 border">{{ row[0] }}</td>
+                <td class="px-4 py-2 border">{{ row[3] }}</td>
+                <td class="px-4 py-2 border">{{ row[4] }}</td>
+                <td class="px-4 py-2 border">{{ row[5] }}</td>
+                <td class="px-4 py-2 border">{{ types[row[1]].name }}</td>
+                <td class="px-4 py-2 border">{{ row[20] }}</td>
+                <td class="px-4 py-2 border">{{ row[21] }}</td>
+                <td class="px-4 py-2 border space-x-2">
+                    <a href="/teacher/approve/{{ row[0] }}" class="bg-green-500 text-white px-3 py-1 rounded-md hover:bg-green-600">อนุมัติ</a>
+                    <a href="/export/word/{{ row[0] }}" class="bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700">Export Word</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

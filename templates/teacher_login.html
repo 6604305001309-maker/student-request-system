@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Login อาจารย์{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-20 p-8 bg-white shadow-lg rounded-xl border-t-4 border-red-500">
+    <h1 class="text-2xl font-bold text-blue-800 mb-6 text-center">เข้าสู่ระบบอาจารย์</h1>
+
+    <form method="POST" class="space-y-4">
+        <label class="block">
+            <span class="text-blue-700 font-semibold">Username</span>
+            <input type="text" name="username" class="mt-1 block w-full p-2 border rounded-md border-gray-300" placeholder="admin">
+        </label>
+
+        <label class="block">
+            <span class="text-blue-700 font-semibold">Password</span>
+            <input type="password" name="password" class="mt-1 block w-full p-2 border rounded-md border-gray-300" placeholder="1234">
+        </label>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700">เข้าสู่ระบบ</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
